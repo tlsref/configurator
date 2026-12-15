@@ -45,5 +45,10 @@ export default (form, output) => {
       'ssl_cipher_list = '+output.ciphers.join(':')+'\n';
  }
 
+ if (output.cipherSuites.length && minver("2.3.15", form.serverVersion)) {
+    conf +=
+      'ssl_cipher_suites = '+output.cipherSuites.join(':')+'\n';
+ }
+
   return conf;
 };
