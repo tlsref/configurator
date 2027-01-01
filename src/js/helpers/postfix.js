@@ -33,8 +33,8 @@ export default (form, output) => {
       '\n'+
       'tls_preempt_cipherlist = '+(output.serverPreferredOrder ? 'yes' : 'no')+'\n'+
       'tls_eecdh_auto_curves = '+output.tlsCurves.filter(groups => groups !== 'X25519MLKEM768').join(' ')+'\n'+
-      'tls_ffdhe_auto_groups =\n';
-      '# For PQC X25519MLKEM768 support see https://github.com/tlsref/configurator/issues/31\n'+
+      'tls_ffdhe_auto_groups =\n'+
+      '# For PQC X25519MLKEM768 support see https://github.com/tlsref/configurator/issues/31\n';
 
  if (output.ciphers.length) {
     conf +=
