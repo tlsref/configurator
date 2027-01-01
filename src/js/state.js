@@ -114,6 +114,13 @@ export default async function () {
     // future: may need to filter 'X25519MLKEM768','SecP256r1MLKEM768','SecP384r1MLKEM1024'
     tlsCurves = tlsCurves.filter(groups => groups !== 'X25519MLKEM768');
   }
+  let tlsCurvesOSSL = tlsCurves.join(':');
+  if (minver('3.5.0', form['openssl'].value)) {
+    if (tlsCurvesOSSL === 'X25519MLKEM768:X25519:prime256v1:secp384r1') {
+      //tlsCurvesOSSL = 'X25519MLKEM768/X25519:secp256r1/X448:secp384r1';
+      tlsCurvesOSSL = 'X25519MLKEM768/X25519:secp256r1/secp384r1';
+    }
+  }
 
   const cipherFormat = configs[server].cipherFormat ? configs[server].cipherFormat : 'openssl';
   let ciphers = cipherFormat === 'go' ? ssc.ciphers['iana'] : ssc.ciphers[cipherFormat];
@@ -164,6 +171,7 @@ export default async function () {
       supportsHsts: configs[server].supportsHsts !== false,
       supportsOcspStapling: supportsOcspStapling,
       tlsCurves: tlsCurves,
+      tlsCurvesOSSL: tlsCurvesOSSL,
       // XXX: If DHE ciphers removed from guidelines, then usesDhe, dhCommand,
       //      dhParamSize, and helpers/*.js code which uses them can be removed
       usesDhe: ciphers.join(":").includes(":DHE") || ciphers.join(":").includes("_DHE_"), 

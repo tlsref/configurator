@@ -17,7 +17,7 @@ export default (form, output) => {
  if (minver("4.97", form.serverVersion)
      && minver("1.1.1", form.opensslVersion)) {
     conf +=
-      'tls_eccurve = '+output.tlsCurves.join(':')+'\n';
+      'tls_eccurve = '+output.tlsCurvesOSSL+'\n';
  }
 
  if (output.ciphers.length) {

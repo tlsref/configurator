@@ -7,10 +7,10 @@ export default (form, output) => {
  }
 
  function haproxy_ssl_default_opts (tag) {
-   var conf =
+    var conf =
       (minver("2.9.0", form.serverVersion) || tag === 'bind'
         ?
-      '    ssl-default-'+tag+'-curves '+output.tlsCurves.join(':')+'\n'
+      '    ssl-default-'+tag+'-curves '+output.tlsCurvesOSSL+'\n'
         : '')+
       (output.ciphers.length
         ?

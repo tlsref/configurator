@@ -28,7 +28,7 @@ export default (form, output) => {
 
  if (minver("1.1.1", form.opensslVersion)) {
     conf +=
-      'curves = '+output.tlsCurves.join(':')+'\n';
+      'curves = '+output.tlsCurvesOSSL+'\n';
  }
 
  if (output.ciphers.length) {

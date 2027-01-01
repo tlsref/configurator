@@ -38,7 +38,7 @@ export default (form, output) => {
       '\n'+
       '    # '+form.config+' configuration\n'+
       '    ssl_protocols '+output.protocols.join(' ')+';\n'+
-      '    ssl_ecdh_curve '+output.tlsCurves.join(':')+';\n'+
+      '    ssl_ecdh_curve '+output.tlsCurvesOSSL+';\n'+
       (output.ciphers.length
         ?
       '    ssl_ciphers '+output.ciphers.join(':')+';\n'

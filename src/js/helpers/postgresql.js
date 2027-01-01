@@ -17,7 +17,7 @@ export default (form, output) => {
 
  if (minver("18.0.0", form.serverVersion)) {
     conf +=
-      "ssl_groups = '"+output.tlsCurves.join(':')+"'\n";
+      "ssl_groups = '"+output.tlsCurvesOSSL+"'\n";
  }
 
  if (output.ciphers.length) {

@@ -67,7 +67,7 @@ export default (form, output) => {
       'SSLProtocol             -all +'+output.protocols.join(' +')+'\n'+
       (minver("2.4.11", form.serverVersion)
         ?
-      'SSLOpenSSLConfCmd       Curves '+output.tlsCurves.join(':')+'\n'
+      'SSLOpenSSLConfCmd       Curves '+output.tlsCurvesOSSL+'\n'
         : '')+
       (output.ciphers.length
         ?

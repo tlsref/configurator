@@ -31,7 +31,7 @@ export default (form, output) => {
 
  if (minver("1.0.2", form.opensslVersion)) {
     conf +=
-      'TLSECDHCurve                  '+output.tlsCurves.join(':')+'\n';
+      'TLSECDHCurve                  '+output.tlsCurvesOSSL+'\n';
  }
 
  if (output.ciphers.length) {

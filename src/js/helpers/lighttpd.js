@@ -61,7 +61,7 @@ export default (form, output) => {
       '#';
    }
     conf +=
-      'ssl.openssl.ssl-conf-cmd += ("Curves" => "'+output.tlsCurves.join(':')+'")';
+      'ssl.openssl.ssl-conf-cmd += ("Curves" => "'+output.tlsCurvesOSSL+'")';
    if (comment) {
     conf +=
       '  # lighttpd '+form.serverVersion+' TLS default appends X448';
@@ -139,13 +139,13 @@ export default (form, output) => {
    if (minver("1.1.0", form.opensslVersion)) {
     conf +=
       '    ssl.openssl.ssl-conf-cmd = ("MinProtocol" => "'+output.protocols[0]+'",\n'+
-      '                                "Curves" => "'+output.tlsCurves.join(':')+'",\n';
+      '                                "Curves" => "'+output.tlsCurvesOSSL+'",\n';
       '                                "Options" => "-SessionTicket")\n';
    }
    else if (minver("1.0.2", form.opensslVersion)) {
     conf +=
       '    ssl.openssl.ssl-conf-cmd = ("Protocol" => "-ALL, '+output.protocols.join(', ')+'",\n'+
-      '                                "Curves" => "'+output.tlsCurves.join(':')+'",\n';
+      '                                "Curves" => "'+output.tlsCurvesOSSL+'",\n';
       '                                "Options" => "-SessionTicket")\n';
    }
    else {

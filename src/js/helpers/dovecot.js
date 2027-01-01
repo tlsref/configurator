@@ -38,7 +38,7 @@ export default (form, output) => {
       'ssl_server_prefer_ciphers = '+(output.serverPreferredOrder ? 'server' : 'client')
         :
       'ssl_prefer_server_ciphers = '+(output.serverPreferredOrder ? 'yes' : 'no'))+'\n'+
-      'ssl_curve_list = '+output.tlsCurves.join(':')+'\n';
+      'ssl_curve_list = '+output.tlsCurvesOSSL+'\n';
 
  if (output.ciphers.length) {
     conf +=
