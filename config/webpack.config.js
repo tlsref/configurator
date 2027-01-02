@@ -77,7 +77,13 @@ module.exports = {
   resolve: {
     fallback: {
       "path": require.resolve("path-browserify")
-    }
+    },
+    alias: {
+      '@thednp/shorty$': path.resolve(
+        __dirname, '..',
+        'node_modules/@thednp/shorty/dist/index.mjs'
+      ),
+    },
   },
   entry: {
     'index.js': ['regenerator-runtime/runtime', path.resolve(__dirname, '..', 'src', 'js', 'index.js')]
