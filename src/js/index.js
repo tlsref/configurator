@@ -1,5 +1,5 @@
 // bootstrap.native used only by 'copy' button tooltip
-import * as BSN from "bootstrap.native";
+import { Tooltip } from "bootstrap.native";
 import ClipboardJS from 'clipboard';
 
 import '../css/index.scss';
@@ -231,7 +231,7 @@ function init_once() {
 
   // instantiate tooltips
   const copy_btn = document.getElementById('copy');
-  const copy_tt = new BSN.Tooltip(copy_btn, { trigger: "manual", delay: 500, title: "Copied!" });
+  const copy_tt = new Tooltip(copy_btn, { trigger: "manual", delay: 500, title: "Copied!" });
 
   // instantiate clipboard thingie
   const clipboard = new ClipboardJS('#copy');
