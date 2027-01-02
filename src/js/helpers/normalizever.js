@@ -1,4 +1,4 @@
-const semverCoerce = require('semver/functions/coerce');
+import semverCoerce from 'semver/functions/coerce.js';
 
 export default (version) => {
   // convert to string, just in case

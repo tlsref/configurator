@@ -1,5 +1,5 @@
 import normalizever from './normalizever.js';
-const semverLte = require('semver/functions/lte');
+import semverLte from 'semver/functions/lte.js';
 
 export default (minimumver, curver) => {
   const min = normalizever(minimumver);

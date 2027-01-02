@@ -1,6 +1,6 @@
 import normalizever from './normalizever.js';
-const semverLte = require('semver/functions/lte');
-const semverParse = require('semver/functions/parse');
+import semverLte from 'semver/functions/lte.js';
+import semverParse from 'semver/functions/parse.js';
 
 // returns true if it meets the minimum patch version
 // *and* is the same major and minor version (e.g. 2.2)
